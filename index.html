@@ -44,12 +44,12 @@ video{width:100%;max-width:300px;border-radius:12px}
 @media(max-width:640px){nav.student{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px;margin:0;box-shadow:0 8px 24px #0003;z-index:5}nav.student button{border-radius:99px;padding:10px 26px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* domain themes */
-:root,[data-view]{--bg:#fff;--card:#fff;--ink:#18181b;--mut:#64748b;--line:#e5e7eb;--brand:#27272a;--on:#fff;--strong:#27272a;--tint:#f4f4f5}
-[data-view=canteen]{--bg:#fff;--brand:#f59e0b;--on:#18181b;--strong:#b45309;--tint:#fef3c7}
-[data-view=library]{--bg:#fff;--ink:#0f172a;--brand:#2563eb;--strong:#1d4ed8;--tint:#dbeafe}
-[data-theme=dark]{--bg:#101012;--card:#19191d;--ink:#f4f4f5;--mut:#a1a1aa;--line:#303038;--brand:#e4e4e7;--on:#18181b;--strong:#e4e4e7;--tint:#27272e}
+:root,[data-view]{--bg:#fff;--card:#fff;--ink:#1e293b;--mut:#596679;--line:#e8ebf0;--brand:#fcd34d;--on:#422006;--strong:#475569;--tint:#f5f7fa}
+[data-view=canteen]{--brand:#fcd34d;--on:#422006;--strong:#a14c07;--tint:#fff7db}
+[data-view=library]{--bg:#fff;--brand:#2563eb;--on:#fff;--strong:#1d4ed8;--tint:#eef4ff}
+[data-theme=dark]{--bg:#101012;--card:#19191d;--ink:#f4f4f5;--mut:#a1a1aa;--line:#303038;--brand:#fbbf24;--on:#241a02;--strong:#cbd5e1;--tint:#27272e}
 [data-theme=dark][data-view=canteen]{--brand:#fbbf24;--strong:#fbbf24;--tint:#3a2b0c}
-[data-theme=dark][data-view=library]{--brand:#60a5fa;--strong:#93c5fd;--tint:#172b52}
+[data-theme=dark][data-view=library]{--on:#0b1a33;--brand:#60a5fa;--strong:#93c5fd;--tint:#172b52}
 body{font-variant-numeric:tabular-nums;min-height:100vh}
 .wrap{padding:20px}h1,h2,.big{letter-spacing:-.02em}
 .card{margin:18px 0;padding:22px;box-shadow:0 1px 2px #0000000a,0 12px 32px -22px #0004}
@@ -91,6 +91,22 @@ nav.student{max-width:360px;background:var(--tint);border-radius:99px;padding:4p
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:16px}}
+#toast{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 28px #0002}
+button{transition:transform .15s,background-color .2s,border-color .2s,color .2s}button:not(:disabled):active{transform:scale(.96)}
+button:not(:disabled):hover{border-color:color-mix(in srgb,var(--strong) 40%,var(--line))}
+.pill{border-color:color-mix(in srgb,currentColor 30%,transparent);background:color-mix(in srgb,currentColor 8%,transparent)}
+.ticket{border:1px solid color-mix(in srgb,var(--brand) 55%,var(--line))}
+[data-seg]{position:relative}[data-seg] button{position:relative;z-index:1}
+[data-seg] button.on,nav[data-seg] button.on{background:transparent;border-color:transparent;box-shadow:none}
+.thumb{position:absolute;left:0;top:0;background:var(--brand);border-radius:11px;box-shadow:0 2px 8px #0f172a1f}nav .thumb{border-radius:99px}
+.hero{gap:56px;padding:24px 0}.hero .lead{line-height:1.65}
+.hero>.card{padding:28px;border:2px solid transparent;border-radius:24px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#fcd34d,var(--line) 45%,var(--line) 55%,#93c5fd) border-box;box-shadow:0 24px 60px -36px #0f172a59}
+.hero label{display:block;margin-top:10px;font-size:.85rem;font-weight:600}
+.now{border:1px solid var(--line);border-radius:18px;padding:4px 16px}.now div{border-left:0;padding:13px 0}.now div:last-child{border:0}
+.now span::before{content:'';display:inline-block;width:9px;height:9px;border-radius:9px;background:#fbbf24;margin-right:10px}.now div:last-child span::before{background:#3b82f6}
+.upi{display:block;width:max-content;max-width:100%;margin:10px auto;border:1px solid var(--line);word-break:break-all;color:#1e293b}.upi img,.upi canvas{max-width:100%}
+.center{text-align:center}
+@media(max-width:760px){.hero{gap:20px;padding:0}.hero>.card{padding:20px}}
 @media print{body>*:not(dialog),dialog button,dialog select{display:none!important}}
 </style>
 </head>
@@ -103,7 +119,7 @@ const OUT={Kutera:{p:'K',w:4,menu:[['Masala Dosa',60],['Idli Vada',45],['Veg Mea
 const ZONES={S:['Silent Zone',16],G:['Open Seating / Group Study',12],D:['Assigned Desks',8]};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const time=t=>t?new Date(t).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'–';
-const pill=(t,c)=>`<span class="pill ${c||({Served:'g',Paid:'g','Checked In':'g',Placed:'a',Preparing:'a',Booked:'a',Pending:'a'}[t]||'r')}">${t}</span>`;
+const pill=(t,c)=>`<span class="pill ${c||({Served:'g',Paid:'g','Checked In':'g',Completed:'g',Placed:'a',Preparing:'a',Booked:'a',Pending:'a'}[t]||'r')}">${t}</span>`;
 const btn=(label,act,arg='',cls='',off)=>`<button class="${cls}" data-act="${act}" data-arg="${arg}" ${off?'disabled':''}>${label}</button>`;
 
 const seed=()=>({users:[],orders:[],bookings:[],blocked:[],next:{Kutera:1,Bakery:1,Nandani:1}});
@@ -116,17 +132,21 @@ const Store={
  write(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch{toast('Storage is unavailable; changes will not be kept')}},
  subscribe(cb){addEventListener('storage',e=>{if(e.key==KEY||e.key===null)cb()})}
 };
+const cooking=o=>o.status=='Placed'||o.status=='Preparing';
+const etaOf=o=>o.eta??o.time+OUT[o.outlet].w*MIN;
+const due=()=>db.orders.some(o=>o.status=='Ready'||cooking(o)&&Date.now()>=etaOf(o))||db.bookings.some(b=>b.status=='Booked'&&Date.now()>=b.at+GRACE);
 const load=()=>{db=Store.read()||db;if(!db||!Store.read()){db=seed();Store.write(db)}};
 const save=()=>Store.write(db);
 const Repo={
- async run(fn){load();expire();const msg=fn();save();return msg},
+ async run(fn){load();settle();const msg=fn();save();return msg},
  register:u=>Repo.run(()=>{if(db.users.some(x=>x.usn==u.usn))return'This USN is already registered. Log in instead.';db.users.push(u)}),
  login:(usn,pw)=>Repo.run(()=>{if(!db.users.some(u=>u.usn==usn&&u.pw==pw))return'USN or password is incorrect'}),
- placeOrder:(usn,o,c,method)=>Repo.run(()=>{if(queue(o).some(x=>x.usn==usn))return'You already have an active token here';
+ placeOrder:(usn,o,c,method)=>Repo.run(()=>{if(db.orders.some(x=>x.outlet==o&&x.usn==usn&&cooking(x)))return'You already have an active token here';
   const items=OUT[o].menu.filter(([n])=>c[n]).map(([n,p])=>[n,c[n],p]);if(!items.length)return'Your cart is empty';
-  const no=db.next[o]++,token=OUT[o].p+'-'+no;db.orders.push({id:o+no,outlet:o,token,usn,items,amt:items.reduce((t,[,k,p])=>t+k*p,0),method,pay:method=='UPI'?'Paid':'Pending',status:'Placed',time:Date.now()});return'Token '+token+' confirmed'}),
- cancelOrder:(id,usn)=>Repo.run(()=>{const o=db.orders.find(x=>x.id==id&&x.usn==usn);if(!o||!live(o))return'This order can no longer be cancelled';if(Date.now()-o.time>CANCEL)return'The 1-minute window has closed. Ask the counter.';o.status='Cancelled';o.pay=o.pay=='Paid'?'Refunded':'Void';return o.token+' cancelled'}),
+  const no=db.next[o]++,token=OUT[o].p+'-'+no;db.orders.push({id:o+no,outlet:o,token,usn,items,amt:items.reduce((t,[,k,p])=>t+k*p,0),method,pay:'Pending',status:'Placed',time:Date.now(),eta:Date.now()+(db.orders.filter(x=>x.outlet==o&&cooking(x)).length+1)*OUT[o].w*MIN});return'Token '+token+' confirmed'}),
+ cancelOrder:(id,usn)=>Repo.run(()=>{const o=db.orders.find(x=>x.id==id&&x.usn==usn);if(!o||!cooking(o))return'This order can no longer be cancelled';if(Date.now()-o.time>CANCEL)return'The 1-minute window has closed. Ask the counter.';o.status='Cancelled';o.pay=o.pay=='Paid'?'Refunded':'Void';return o.token+' cancelled'}),
  advanceOrder:id=>Repo.run(()=>{const o=db.orders.find(x=>x.id==id);if(!o||!live(o))return'Order is no longer active';o.status=o.status=='Placed'?'Preparing':'Served';if(o.status=='Served'){o.pay='Paid';o.servedAt=Date.now()}return o.token+' marked '+o.status.toLowerCase()}),
+ confirmPay:id=>Repo.run(()=>{const o=db.orders.find(x=>x.id==id);if(!o||!live(o)||o.pay!='Pending')return'No payment is waiting on this order';o.pay='Paid';return o.token+' payment confirmed'}),
  bookSeat:(seat,usn)=>Repo.run(()=>{if(seat[0]=='D')return'Assigned desks are allotted by library staff';if(db.bookings.some(b=>b.usn==usn&&active(b.seat)==b))return'You already have a seat';if(color(seat)!='g')return seat+' is not available';db.bookings.push({seat,usn,status:'Booked',at:Date.now()});return seat+' held for 15 minutes'}),
  checkIn:seat=>Repo.run(()=>{const b=active(seat);if(b?.status!='Booked')return'No booking is waiting for check-in';b.status='Checked In';b.inAt=Date.now();return'Checked in to '+seat}),
  releaseSeat:(seat,usn)=>Repo.run(()=>{const b=active(seat);if(!b||(usn&&b.usn!=usn))return'That seat has no booking';b.status='Released';return seat+' released'}),
@@ -142,14 +162,18 @@ const setMe=v=>{me=v;try{sessionStorage.setItem('byw-me',JSON.stringify(v))}catc
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',4500)}
 
 const user=usn=>db.users.find(u=>u.usn==usn)||{name:'Unknown',phone:'–'};
-const live=o=>o.status=='Placed'||o.status=='Preparing';
+const live=o=>cooking(o);
 const queue=o=>db.orders.filter(x=>x.outlet==o&&live(x));
-const wait=o=>queue(o).length*OUT[o].w;
+const wait=o=>queue(o).filter(cooking).length*OUT[o].w;
 const active=seat=>db.bookings.find(b=>b.seat==seat&&(b.status=='Booked'||b.status=='Checked In'));
 const mySeat=()=>db.bookings.find(b=>b.usn==me.usn&&(b.status=='Booked'||b.status=='Checked In'));
 const ids=z=>Array.from({length:ZONES[z][1]},(_,i)=>z+'-'+String(i+1).padStart(2,'0'));
 const color=id=>db.blocked.includes(id)?'r':!active(id)?'g':active(id).status=='Booked'?'a':'r';
-function expire(){let c=false;db.bookings.forEach(b=>{if(b.status=='Booked'&&Date.now()-b.at>GRACE){b.status='Expired';c=true}});if(c)save();return c}
+function settle(){if(!due())return false;const n=Date.now();
+ db.orders.forEach(o=>{if(o.status=='Ready'||cooking(o)&&n>=etaOf(o)){o.status='Completed';o.pay='Paid';o.servedAt=etaOf(o)}});
+ db.bookings.forEach(b=>{if(b.status=='Booked'&&n>=b.at+GRACE)b.status='Expired'});save();return true}
+const clock=ms=>{const n=Math.max(0,Math.ceil(ms/1000));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
+const countdown=until=>`<b class="cd" data-until="${until}">${clock(until-Date.now())}</b>`;
 
 const TAGS={S:'Quiet Study',G:'Group Discussions',D:'Staff-Managed'};
 const openIn=z=>ids(z).filter(i=>color(i)=='g').length;
@@ -162,7 +186,7 @@ const zoneCards=(admin)=>{const total=Object.keys(ZONES).flatMap(ids).length,ope
 
 function login(){
  const s=auth.role=='Student',reg=s&&auth.mode=='Register';
- const sel=(vals,key)=>`<div class="seg">${vals.map(v=>btn(v,key,v,auth[key]==v?'on':'')).join('')}</div>`;
+ const sel=(vals,key)=>`<div class="seg" data-seg="${key}">${vals.map(v=>btn(v,key,v,auth[key]==v?'on':'')).join('')}</div>`;
  const field=(id,label,attrs)=>`<label for="${id}">${label}</label><input id="${id}" ${attrs}>`;
  return`<main class="hero"><section><h1>Know the wait before you walk.</h1><p class="lead">Order a canteen token or hold a library seat from wherever you are. No QR scan needed.</p>
  <div class="now">${Object.keys(OUT).map(o=>`<div><span>${o}</span><b>~${wait(o)} min wait</b></div>`).join('')}<div><span>Library</span><b>${allOpen()} seats open</b></div></div></section>
@@ -174,17 +198,19 @@ function login(){
  ${field('pw',s?'Password':'Admin passcode',`type="password" autocomplete="${reg?'new-password':'current-password'}" ${reg?'placeholder="At least 6 characters"':''}`)}
  ${btn(reg?'Create account':'Log in','submit','','pri wide')}</section></main>`;
 }
+const upi=(o,token,amt)=>`<div class="qr upi" data-qr="${esc(['BYW','UPI',o,token,amt,me.usn].join('|'))}"></div>`;
+function drawUpi(){document.querySelectorAll('[data-qr]').forEach(e=>{const t=e.dataset.qr;try{new QRCode(e,{text:t,width:168,height:168})}catch{e.textContent='QR unavailable. Show this code at the counter: '+t}})}
+
 function canteen(){
- const mine=db.orders.filter(o=>o.usn==me.usn&&o.outlet==outlet).pop(),has=mine&&live(mine),c=cart[outlet]||{};
+ const mine=db.orders.filter(o=>o.usn==me.usn&&o.outlet==outlet).pop(),has=mine&&cooking(mine),c=cart[outlet]||{};
  const total=OUT[outlet].menu.reduce((s,[n,p])=>s+(c[n]||0)*p,0);
- const serving=db.orders.find(o=>o.outlet==outlet&&o.status=='Preparing')||db.orders.filter(o=>o.outlet==outlet&&o.status=='Served').pop();
- let h=`<div class="seg">${Object.keys(OUT).map(o=>btn(`${o}<br><small>~${wait(o)} min</small>`,'outlet',o,o==outlet?'on':'')).join('')}</div>`;
+ const serving=db.orders.find(o=>o.outlet==outlet&&o.status=='Preparing')||db.orders.filter(o=>o.outlet==outlet&&(o.status=='Served'||o.status=='Completed')).pop();
+ let h=`<div class="seg" data-seg="outlet">${Object.keys(OUT).map(o=>btn(`${o}<br><small>~${wait(o)} min</small>`,'outlet',o,o==outlet?'on':'')).join('')}</div>`;
  if(mine&&mine.status!='Cancelled'){
-  const ahead=queue(outlet).findIndex(o=>o.id==mine.id);
-  h+=`<div class="card ticket"><div class="mut">Your ${outlet} token</div><div class="big">${mine.token}</div>${pill(mine.status=='Served'?'Ready / Served':mine.status,mine.status=='Served'?'g':'a')}<p>${has?`Estimated wait ${(ahead+1)*OUT[outlet].w} min. `:''}Now serving ${serving?serving.token:'none yet'}.</p><p class="mut">${mine.method}, ₹${mine.amt}, ${mine.pay}</p>${has?(Date.now()-mine.time<CANCEL?`<p id="cwin" class="mut" data-until="${mine.time+CANCEL}"></p>${btn('Cancel token','cancel',mine.id,'r')}`:'<p class="mut">The cancel window has closed. Ask at the counter.</p>'):''}</div>`;
+  h+=`<div class="card ticket"><div class="mut">Your ${outlet} token</div><div class="big">${mine.token}</div>${pill(mine.status)}<p>${has?`Ready in about ${countdown(etaOf(mine))}. `:''}Now serving ${serving?serving.token:'none yet'}.</p><p class="mut">${mine.method}, ₹${mine.amt}</p>${mine.method=='UPI'&&live(mine)?(mine.pay=='Paid'?pill('Payment confirmed','g'):pill('Awaiting payment confirmation','a')+upi(outlet,mine.token,mine.amt)):pill(mine.pay)}${has?(Date.now()-mine.time<CANCEL?`<p id="cwin" class="mut" data-until="${mine.time+CANCEL}"></p>${btn('Cancel token','cancel',mine.id,'r')}`:'<p class="mut">The cancel window has closed. Ask at the counter.</p>'):''}</div>`;
  }
  h+=`<div class="card"><h2>${outlet} menu</h2>${OUT[outlet].menu.map(([n,p],i)=>`<div class="row item"><span class="sp">${n}<br><span class="mut">₹${p}</span></span>${btn('−','qty',i+':-1','',!c[n])}<b>${c[n]||0}</b>${btn('+','qty',i+':1')}</div>`).join('')}
- <hr style="border:0;border-top:1px solid var(--line);margin:10px 0"><div class="row">Pay by ${['UPI','Cash'].map(m=>btn(m,'pay',m,pay==m?'on':'')).join('')}<span class="sp"></span>${btn(`${pay=='UPI'?'Pay':'Order'} ₹${total}`,'order','','pri',!total||has)}</div>${has?'<p class="mut">You already have an active token here.</p>':''}</div>`;
+ <hr style="border:0;border-top:1px solid var(--line);margin:10px 0"><div class="seg" data-seg="pay" role="group" aria-label="Pay by">${['UPI','Cash'].map(m=>btn(m,'pay',m,pay==m?'on':'')).join('')}</div>${pay=='UPI'&&total&&!has?`<div class="center">${pill('Preview: not ordered yet','a')}${upi(outlet,'NEW',total)}<p class="mut">Place the order to get your token, then pay using the QR on it.</p></div>`:''}<div class="row"><span class="sp"></span>${btn(`Place order ₹${total}`,'order','','pri',!total||has)}</div>${has?'<p class="mut">You already have an active token here.</p>':''}</div>`;
  return h;
 }
 
@@ -200,11 +226,9 @@ function seatMap(z,admin){
 }
 const legend='<p class="mut"><span class="g">■ Available</span> &nbsp;<span class="a">■ Held / Booked</span> &nbsp;<span class="r">■ Occupied or blocked</span> &nbsp;┆ Dashed: staff managed</p>';
 function library(){
- const b=mySeat(),t=intent?.seat;let h='';
- if(t){const can=b?.seat==t&&b.status=='Booked'?btn('Check in to '+t,'checkin','','pri'):!b&&t[0]!='D'&&color(t)=='g'?btn('Book '+t,'book',t,'pri'):'';
-  h+=`<div class="card ticket"><h2>You scanned seat ${t}</h2>${can||'<p>This seat cannot be booked or checked in from your account right now.</p>'} ${btn('Dismiss','dismiss')}</div>`}
+ const b=mySeat();let h='';
  h+=zoneCards();
- if(b)h+=`<div class="card ticket" id="mine"><div class="mut">Your seat</div><div class="big">${b.seat}</div>${pill(b.status)}${b.status=='Booked'?'<p>Check in within <b id="timer"></b> by scanning the QR at your seat, or ask library staff.</p>':''}<p>${btn('Release seat','release',b.seat)}</p></div>`;
+ if(b)h+=`<div class="card ticket" id="mine"><div class="mut">Your seat</div><div class="big">${b.seat}</div>${pill(b.status)}${b.status=='Booked'?`<p>Arrive within ${countdown(b.at+GRACE)} or the seat is released.</p>${btn('I’ve arrived, check in','checkin','','pri')}`:''}<p>${btn('Release seat','release',b.seat)}</p></div>`;
  return h+legend+Object.keys(ZONES).map(z=>seatMap(z)).join('');
 }
 
@@ -213,19 +237,25 @@ const tr=(cells,key='')=>`<tr data-key="${esc(key)}">${cells.map(c=>`<td>${c}</t
 
 function canteenAdmin(){
  const all=db.orders.filter(o=>o.outlet==me.outlet),ongoing=queue(me.outlet),sum=p=>all.filter(o=>o.pay==p).reduce((t,o)=>t+o.amt,0);
- const today=all.filter(o=>o.status=='Served'&&new Date(o.servedAt||o.time).toDateString()==new Date().toDateString()).length;
- let h=`<div class="grid">${[['Pending orders',ongoing.length],['Served today',today],['Total revenue','₹'+sum('Paid')],['Est. wait',wait(me.outlet)+' min']].map(([a,b])=>`<div class="card"><span class="mut">${a}</span><h1>${b}</h1></div>`).join('')}</div><nav>${[['Queue',`Ongoing orders (${ongoing.length})`],['Payments','Payment history']].map(([k,l])=>btn(l,'atab',k,atab==k?'on':'')).join('')}</nav>`;
- if(atab=='Queue')h+=table('Token,Action,Items,Status,Student,USN,Phone',ongoing.map(o=>tr([`<b>${o.token}</b>`,btn(o.status=='Placed'?'Mark preparing':'Mark served','advance',o.id,'pri'),o.items.map(([n,c])=>c+' × '+n).join(', '),pill(o.status),esc(user(o.usn).name),esc(o.usn),user(o.usn).phone])),'All caught up. New orders will appear here.');
- else h+=`<p>Collected: <b class="g">₹${sum('Paid')}</b> &nbsp; Pending: <b class="a">₹${sum('Pending')}</b></p><input id="search" aria-label="Search payments" placeholder="Search by token or USN" value="${esc(q)}">`+table('Token,Student,USN,Amount,Method,Status,Time',all.map(o=>tr([o.token,esc(user(o.usn).name),esc(o.usn),'₹'+o.amt,o.method,pill(o.pay),time(o.time)],o.token+' '+o.usn)).reverse(),'No payments yet.')+'<p class="mut" id="nomatch" hidden>No payments match that search.</p>';
+ const today=all.filter(o=>(o.status=='Served'||o.status=='Completed')&&new Date(o.servedAt||o.time).toDateString()==new Date().toDateString()).length;
+ let h=`<div class="grid">${[['Pending orders',ongoing.filter(cooking).length],['Served today',today],['Total revenue','₹'+sum('Paid')],['Est. wait',wait(me.outlet)+' min']].map(([a,b])=>`<div class="card"><span class="mut">${a}</span><h1>${b}</h1></div>`).join('')}</div><nav class="seg" data-seg="atab">${[['Queue',`Ongoing orders (${ongoing.length})`],['Payments','Payment history']].map(([k,l])=>btn(l,'atab',k,atab==k?'on':'')).join('')}</nav>`;
+ if(atab=='Queue')h+=table('Token,Action,Items,Status,Ready in,Payment,Student,USN,Phone',ongoing.map(o=>tr([`<b>${o.token}</b>`,btn(o.status=='Placed'?'Mark preparing':'Mark served','advance',o.id,'pri')+(o.method=='UPI'&&o.pay=='Pending'?' '+btn('Confirm UPI','confirmPay',o.id):''),o.items.map(([n,c])=>c+' × '+n).join(', '),pill(o.status),countdown(etaOf(o)),o.method+' '+pill(o.pay),esc(user(o.usn).name),esc(o.usn),user(o.usn).phone])),'All caught up. New orders will appear here.');
+ else h+=`<p>Collected: <b class="g">₹${sum('Paid')}</b> &nbsp; Pending: <b class="a">₹${sum('Pending')}</b></p><input id="search" aria-label="Search payments" placeholder="Search by token or USN" value="${esc(q)}">`+table('Token,Student,USN,Amount,Method,Payment,Order,Ordered',all.map(o=>tr([o.token,esc(user(o.usn).name),esc(o.usn),'₹'+o.amt,o.method,pill(o.pay),pill(o.status),time(o.time)],o.token+' '+o.usn)).reverse(),'No payments yet.')+'<p class="mut" id="nomatch" hidden>No payments match that search.</p>';
  return h;
 }
 
 function libraryAdmin(){
- const rows=db.bookings.slice().reverse().map(b=>{const u=user(b.usn),on=b==active(b.seat);return tr([b.seat,ZONES[b.seat[0]][0],esc(u.name),esc(b.usn),u.phone,pill(b.status),time(b.inAt),on?(b.status=='Booked'?btn('Manual check-in','manual',b.seat,'pri'):'')+' '+btn('Release seat','release',b.seat):''])});
+ const rows=db.bookings.slice().reverse().map(b=>{const u=user(b.usn),on=b==active(b.seat);return tr([b.seat,ZONES[b.seat[0]][0],esc(u.name),esc(b.usn),u.phone,pill(b.status)+(b.status=='Booked'?' '+countdown(b.at+GRACE)+' left':''),time(b.inAt),on?(b.status=='Booked'?btn('Manual check-in','manual',b.seat,'pri'):'')+' '+btn('Release seat','release',b.seat):''])});
  return`${zoneCards(true)}${legend}<div class="grid">${Object.keys(ZONES).map(z=>seatMap(z,true)).join('')}</div>${table('Seat,Zone,Student,USN,Phone,Status,Checked in,Actions',rows,'No bookings yet. Assign a seat below.')}
  <div class="card" id="controls"><h2>Seat controls</h2><select id="seat" aria-label="Seat">${Object.keys(ZONES).flatMap(ids).map(i=>`<option value="${i}">${i} (${db.blocked.includes(i)?'blocked':active(i)?active(i).status:'open'})</option>`).join('')}</select><input id="assign" placeholder="Student USN (to assign the seat)"><div class="row">${btn('Assign & check in','assign','','pri')}${btn('Manual check-in','manual')}${btn('Release seat','release')}${btn('Toggle reserved / maintenance','block')}</div></div>`;
 }
 
+const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,lastPos={};let lastView;
+function slide(){document.querySelectorAll('#app [data-seg]').forEach(g=>{g.querySelector('.thumb')?.remove();const on=g.querySelector('.on');if(!on)return;
+ const i=document.createElement('i'),k=g.dataset.seg,to=`translate(${on.offsetLeft}px,${on.offsetTop}px)`;i.className='thumb';i.setAttribute('aria-hidden','true');
+ Object.assign(i.style,{width:on.offsetWidth+'px',height:on.offsetHeight+'px',transform:to});g.prepend(i);on.setAttribute('aria-pressed','true');
+ if(lastPos[k]&&lastPos[k]!=to&&!still())i.animate?.([{transform:lastPos[k]},{transform:to}],{duration:340,easing:'cubic-bezier(.34,1.35,.64,1)'});lastPos[k]=to})}
+addEventListener('resize',slide);document.fonts?.ready.then(slide);
 function render(){
  const keep={},el=document.activeElement,focus=el?.id,fb=el?.closest('#app [data-act]')?.dataset;
  const again=fb&&`#app [data-act="${fb.act}"][data-arg="${fb.arg||''}"]`;document.querySelectorAll('#app input,#app select').forEach(e=>keep[e.id]=e.value);
@@ -233,18 +263,18 @@ function render(){
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone;
  let h=`<header><span class="logo" aria-hidden="true"></span><b>Before You Walk</b>${me&&me.role!='student'?`<span class="badge">${me.role=='canteen'?'Canteen Admin: '+esc(me.outlet):'Library Admin'}</span>`:''}<span class="sp"></span>${installEvt?btn('Install app','install','','pri'):''}${me?`<button class="icon" data-act="menu" aria-label="Open menu" aria-haspopup="dialog">☰</button>`:''}</header>${ios?'<p class="mut">To install: Share → Add to Home Screen.</p>':''}`;
  if(!me)h+=(intent?'<p class="badge">Log in as a student to continue from your QR scan.</p>':'')+login();
- else if(me.role=='student')h+=`<nav class="student" aria-label="Section">${['Canteen','Library'].map(t=>btn(t,'tab',t,tab==t?'on':'')).join('')}</nav>${tab=='Canteen'?canteen():library()}`;
- else h+=me.role=='canteen'?canteenAdmin():libraryAdmin();
+ else if(me.role=='student')h+=`<nav class="student" data-seg="tab" aria-label="Section">${['Canteen','Library'].map(t=>btn(t,'tab',t,tab==t?'on':'')).join('')}</nav><div id="view">${tab=='Canteen'?canteen():library()}</div>`;
+ else h+=`<div id="view">${me.role=='canteen'?canteenAdmin():libraryAdmin()}</div>`;
  $('#app').innerHTML=h;
+ const view=[me?.role||auth.role,auth.mode,auth.kind,tab,outlet,atab].join();if(view!=lastView&&!still())document.querySelectorAll('.hero>.card,#view').forEach(e=>e.animate?.([{opacity:.25},{opacity:1}],{duration:260}));lastView=view;drawUpi();slide();
  for(const id in keep){const e=document.getElementById(id);if(e&&id!='search')e.value=keep[id]}
  if(focus)document.getElementById(focus)?.focus();else if(again)$(again)?.focus({preventScroll:true});
  filter();tick();$('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--brand').trim();
 }
 function filter(){document.querySelectorAll('tr[data-key]').forEach(r=>{if(r.dataset.key)r.hidden=!r.dataset.key.includes(q.trim().toUpperCase())});const n=$('#nomatch'),r=[...document.querySelectorAll('tr[data-key]')];if(n)n.hidden=!r.length||r.some(x=>!x.hidden)}
 function tick(){
- const fmt=ms=>{const n=Math.max(0,Math.ceil(ms/1000));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
- const t=$('#timer'),b=me?.role=='student'&&mySeat();if(t&&b)t.textContent=fmt(b.at+GRACE-Date.now());
- const c=$('#cwin');if(c){const left=c.dataset.until-Date.now();if(left<=0)render();else c.textContent='Cancel available for '+fmt(left)}
+ document.querySelectorAll('.cd').forEach(e=>e.textContent=clock(e.dataset.until-Date.now()));
+ const c=$('#cwin');if(c){const left=c.dataset.until-Date.now();if(left<=0)render();else c.textContent='Cancel available for '+clock(left)}
 }
 
 /* ===== MENU DRAWER ===== */
@@ -268,11 +298,11 @@ const base=location.href.split(/[?#]/)[0];
 const link=v=>base+'?'+v;
 function readIntent(){const p=new URLSearchParams(location.search),view=p.get('view'),o=p.get('outlet'),z=p.get('zone'),seat=p.get('seat');
  if(view=='canteen'&&Object.hasOwn(OUT,o))intent={view,outlet:o};
- if(view=='library')intent={view,zone:Object.hasOwn(ZONES,z)?z:null,seat:Object.keys(ZONES).flatMap(ids).includes(seat)?seat:null};
+ if(view=='library'){const k=z||seat?.[0];intent={view,zone:Object.hasOwn(ZONES,k)?k:null}}
  if(intent)history.replaceState(null,'',base)}
-function applyIntent(){if(!intent||me?.role!='student')return;const i=intent;tab=i.view=='canteen'?'Canteen':'Library';if(i.outlet)outlet=i.outlet;if(!i.seat)intent=null;if(i.zone&&!i.seat)setTimeout(()=>$('#zone-'+i.zone)?.scrollIntoView(),50)}
+function applyIntent(){if(!intent||me?.role!='student')return;const i=intent;tab=i.view=='canteen'?'Canteen':'Library';if(i.outlet)outlet=i.outlet;intent=null;if(i.zone)setTimeout(()=>$('#zone-'+i.zone)?.scrollIntoView(),50)}
 function posters(){
- const opts=[...Object.keys(OUT).map(o=>[o+' canteen',`view=canteen&outlet=${o}`]),...Object.keys(ZONES).map(z=>[ZONES[z][0],`view=library&zone=${z}`]),...Object.keys(ZONES).flatMap(ids).map(i=>['Seat '+i,`view=library&zone=${i[0]}&seat=${i}`])];
+ const opts=[...Object.keys(OUT).map(o=>[o+' canteen',`view=canteen&outlet=${o}`]),...Object.keys(ZONES).map(z=>[ZONES[z][0],`view=library&zone=${z}`])];
  closeMenu();let d=$('#qr');if(!d){d=document.body.appendChild(document.createElement('dialog'));d.id='qr';d.innerHTML=`<h2>Before You Walk</h2><select id="poster" aria-label="Poster">${opts.map(([n,v])=>`<option value="${v}">${n}</option>`).join('')}</select><p id="pname"></p><div class="qr" id="pqr"></div><p><a id="plink"></a></p><div class="row" style="justify-content:center">${btn('Download PNG','download')}${btn('Print','print')}${btn('Close','close')}</div>`;d.querySelector('select').onchange=drawPoster}
  drawPoster();d.showModal();
 }
@@ -303,7 +333,7 @@ const acts={
  qty:v=>{const[i,d]=v.split(':'),n=OUT[outlet].menu[i][0],c=cart[outlet]??={};c[n]=Math.max(0,Math.min(10,(c[n]||0)+ +d))},
  order:async()=>{const m=await Repo.placeOrder(me.usn,outlet,cart[outlet]||{},pay);if(m.startsWith('Token'))cart[outlet]={};return m},
  cancel:id=>confirm('Cancel this token?')?Repo.cancelOrder(id,me.usn):null,
- advance:id=>Repo.advanceOrder(id),
+ advance:id=>Repo.advanceOrder(id),confirmPay:id=>Repo.confirmPay(id),
  book:s=>{intent=null;return Repo.bookSeat(s,me.usn)},
  checkin:()=>{intent=null;return Repo.checkIn(mySeat()?.seat)},
  pick:s=>{$('#seat').value=s;return s+' selected in Seat controls'},
@@ -319,14 +349,15 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&!me&&e.target.tagName=='INPUT')$('[data-act=submit]').click()});
 document.addEventListener('input',e=>{if(e.target.id=='search'){q=e.target.value;filter()}});
 Store.subscribe(()=>{load();if(me?.role=='student'&&!db.users.some(u=>u.usn==me.usn)){closeMenu();setMe(null)}render()});
-setInterval(()=>{if(expire())render();else tick()},1000);
+const sync=()=>{if(due()){load();settle();render()}else tick()};
+setInterval(sync,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;render()});
 
 /* ===== PWA AND BOOT ===== */
 if(location.protocol.startsWith('http'))navigator.serviceWorker?.register('sw.js').catch(()=>{});
 let theme;try{theme=localStorage.getItem('byw-theme')}catch{}
 document.documentElement.dataset.theme=theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-load();expire();
+load();settle();
 if(me?.role=='student'&&!db.users.some(u=>u.usn==me.usn))me=null;
 readIntent();if(intent&&me&&me.role!='student')me=null;applyIntent();render();
 </script>
