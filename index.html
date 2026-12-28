@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Before You Walk</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#f59e0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BeforeYouWalk">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#14231f;--mut:#5d6e69;--line:#dbe4e1;--brand:#14564a;--alt:#0b6b83;--on:#fff;--g:#178048;--a:#a86400;--r:#c0362c;color-scheme:light}
+[data-theme=dark]{--bg:#0e1917;--card:#162522;--ink:#e8f1ee;--mut:#9ab0aa;--line:#2a3d39;--brand:#62c9ae;--alt:#6cc4e6;--on:#08201b;--g:#55d68d;--a:#f0b44c;--r:#ff8177;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) 0 90px;transition:background .2s}
+.wrap{max-width:980px;margin:auto;padding:16px}
+h1{font-size:2rem;line-height:1.15;font-weight:800}h2{font-size:1.15rem;margin:8px 0}
+header,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}.mut{color:var(--mut);font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 2px 10px #00000008}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid .card{margin:0}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 13px;background:var(--card)}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.4;cursor:default}
+.pri,.on{background:var(--brand);color:var(--on);border-color:var(--brand)}
+input,select{width:100%;margin:5px 0}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.pill{font-size:.75rem;font-weight:600;border-radius:99px;padding:2px 9px;border:1px solid;white-space:nowrap}
+.g{color:var(--g)}.a{color:var(--a)}.r{color:var(--r)}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:7px;margin-top:10px}
+.seats button{padding:10px 0;border:2px solid;opacity:1}
+.seats .mine{box-shadow:0 0 0 3px var(--brand)}
+.ticket{border:2px dashed var(--brand);text-align:center}
+.big{font-size:3.6rem;font-weight:800;line-height:1.1}
+.qr{display:inline-block;background:#fff;padding:10px;border-radius:10px;margin:10px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}
+nav{display:flex;gap:5px;margin:12px 0}
+#toast{position:fixed;top:16px;left:50%;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:9;display:none;width:max-content;max-width:92vw}
+video{width:100%;max-width:300px;border-radius:12px}
+@media(max-width:640px){nav.student{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px;margin:0;box-shadow:0 8px 24px #0003;z-index:5}nav.student button{border-radius:99px;padding:10px 26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* domain themes */
+:root,[data-view]{--bg:#fff;--card:#fff;--ink:#18181b;--mut:#64748b;--line:#e5e7eb;--brand:#27272a;--on:#fff;--strong:#27272a;--tint:#f4f4f5}
+[data-view=canteen]{--bg:#fff;--brand:#f59e0b;--on:#18181b;--strong:#b45309;--tint:#fef3c7}
+[data-view=library]{--bg:#fff;--ink:#0f172a;--brand:#2563eb;--strong:#1d4ed8;--tint:#dbeafe}
+[data-theme=dark]{--bg:#101012;--card:#19191d;--ink:#f4f4f5;--mut:#a1a1aa;--line:#303038;--brand:#e4e4e7;--on:#18181b;--strong:#e4e4e7;--tint:#27272e}
+[data-theme=dark][data-view=canteen]{--brand:#fbbf24;--strong:#fbbf24;--tint:#3a2b0c}
+[data-theme=dark][data-view=library]{--brand:#60a5fa;--strong:#93c5fd;--tint:#172b52}
+body{font-variant-numeric:tabular-nums;min-height:100vh}
+.wrap{padding:20px}h1,h2,.big{letter-spacing:-.02em}
+.card{margin:18px 0;padding:22px;box-shadow:0 1px 2px #0000000a,0 12px 32px -22px #0004}
+.grid{gap:16px;margin:18px 0}
+.pri,.on{background:var(--brand);color:var(--on);border-color:var(--brand)}
+.badge{background:var(--tint);color:var(--strong);border-radius:99px;padding:5px 13px;font-weight:800;font-size:.85rem}
+button{transition:.15s}button:not(:disabled):hover{border-color:var(--strong)}
+.ticket{border-color:var(--strong);background:var(--tint)}
+:focus-visible{outline-color:var(--strong)}
+.dual{height:5px;width:90px;border-radius:9px;margin:12px 0;background:linear-gradient(90deg,#f59e0b 50%,#2563eb 50%)}
+.room{max-width:440px;margin:auto;border:2px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.plan{display:grid;grid-template-columns:1fr 1fr 34px 1fr 1fr;gap:8px;margin:10px 0}
+.plan button{padding:10px 0;border-width:2px;border-color:currentColor;font-size:.8rem}
+.plan button:disabled{opacity:.75}.plan .staff{border-style:dashed}.plan .mine{box-shadow:0 0 0 3px var(--strong)}
+.aisle{border-inline:1px dashed var(--line)}
+dialog{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(360px,92vw);margin:auto;text-align:center}
+dialog a{color:var(--strong);word-break:break-all}
+@media(max-width:640px){.wrap{padding:13px}.card{padding:16px}}
+header{min-height:44px}.logo{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#f59e0b 50%,#2563eb 50%)}
+.icon{font-size:1.3rem;line-height:1;width:44px;height:44px;padding:0}
+.hero{display:grid;gap:40px;grid-template-columns:1.15fr minmax(0,420px);align-items:center;min-height:75vh}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.035em}.hero .lead{font-size:1.1rem;color:var(--mut);max-width:46ch;margin-top:14px}
+.now{margin-top:28px;max-width:460px}.now div{display:flex;justify-content:space-between;padding:11px 0 11px 12px;border-bottom:1px solid var(--line);border-left:4px solid #f59e0b}.now div:last-child{border-left-color:#2563eb}
+.seg{display:flex;gap:4px;background:var(--tint);border-radius:14px;padding:4px;margin:8px 0}.seg button{flex:1;border-color:transparent;background:transparent}.seg button.on{background:var(--brand);color:var(--on);box-shadow:0 2px 8px #0002}
+.wide{width:100%;margin-top:8px;padding:11px}
+nav.student{max-width:360px;background:var(--tint);border-radius:99px;padding:4px}nav.student button{flex:1;border-radius:99px;border-color:transparent}nav.student button:not(.on){background:transparent}
+.item{padding:11px 0;border-bottom:1px solid var(--line)}.item button{width:36px;height:36px;padding:0;border-radius:99px}.item b{min-width:20px;text-align:center}
+.strip{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--tint)}
+.meter{height:7px;border-radius:9px;background:var(--tint);overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--brand)}
+.tag{display:inline-block;background:var(--tint);color:var(--strong);border-radius:8px;padding:2px 9px;font-size:.78rem;font-weight:600}
+[id^=zone-]{scroll-margin-top:12px}
+.room{max-width:520px;margin:12px auto 0}.tables{display:grid;grid-template-columns:1fr 26px 1fr;row-gap:16px;margin:14px 0}
+.tbl{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px;border-radius:12px;background:var(--tint)}.tbl small{grid-column:1/-1;color:var(--mut)}
+.tbl button{padding:9px 0;border:2px solid currentColor;font-size:.78rem}.tbl button:disabled{opacity:.75}.tbl .staff{border-style:dashed}.tbl .mine{box-shadow:0 0 0 3px var(--strong)}
+.door{border-top:2px dashed var(--strong);padding-top:6px}
+#menu{margin:0 0 0 auto;height:100%;max-height:100%;width:min(360px,90vw);border-radius:18px 0 0 18px;text-align:left;overflow:auto;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+#menu[open]{animation:in .2s ease-out}@keyframes in{from{translate:100% 0}}::backdrop{background:#0006}
+#menu label{display:block;font-size:.85rem;margin-top:6px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:16px}}
+@media print{body>*:not(dialog),dialog button,dialog select{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="toast" role="status"></div>
+<script>
+const KEY='byw-db-v2',MIN=60000,GRACE=15*MIN,PASS='admin123';
+const OUT={Kutera:{p:'K',w:4,menu:[['Masala Dosa',60],['Idli Vada',45],['Veg Meals',80],['Filter Coffee',20]]},Bakery:{p:'B',w:2,menu:[['Veg Puff',25],['Chocolate Pastry',50],['Veg Sandwich',55],['Cold Coffee',45]]},Nandani:{p:'N',w:3,menu:[['Veg Fried Rice',70],['Gobi Manchurian',75],['Paneer Roll',65],['Lime Soda',30]]}};
+const ZONES={S:['Silent Zone',16],G:['Open Seating / Group Study',12],D:['Assigned Desks',8]};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const time=t=>t?new Date(t).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'–';
+const pill=(t,c)=>`<span class="pill ${c||({Served:'g',Paid:'g','Checked In':'g',Placed:'a',Preparing:'a',Booked:'a',Pending:'a'}[t]||'r')}">${t}</span>`;
+const btn=(label,act,arg='',cls='',off)=>`<button class="${cls}" data-act="${act}" data-arg="${arg}" ${off?'disabled':''}>${label}</button>`;
+
+const seed=()=>({users:[],orders:[],bookings:[],blocked:[],next:{Kutera:1,Bakery:1,Nandani:1}});
+let db,me=null,tab='Canteen',outlet='Kutera',atab='Queue',auth={role:'Student',mode:'Login',kind:'Canteen Admin'},cart={},pay='UPI',q='',installEvt=null,intent=null;
+const CANCEL=MIN;
+
+/* ===== DATA LAYER: swap Store and Repo for a backend; the UI only reads `db` and calls Repo ===== */
+const Store={
+ read(){try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}},
+ write(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch{toast('Storage is unavailable; changes will not be kept')}},
+ subscribe(cb){addEventListener('storage',e=>{if(e.key==KEY||e.key===null)cb()})}
+};
+const load=()=>{db=Store.read()||db;if(!db||!Store.read()){db=seed();Store.write(db)}};
+const save=()=>Store.write(db);
+const Repo={
+ async run(fn){load();expire();const msg=fn();save();return msg},
+ register:u=>Repo.run(()=>{if(db.users.some(x=>x.usn==u.usn))return'This USN is already registered. Log in instead.';db.users.push(u)}),
+ login:(usn,pw)=>Repo.run(()=>{if(!db.users.some(u=>u.usn==usn&&u.pw==pw))return'USN or password is incorrect'}),
+ placeOrder:(usn,o,c,method)=>Repo.run(()=>{if(queue(o).some(x=>x.usn==usn))return'You already have an active token here';
+  const items=OUT[o].menu.filter(([n])=>c[n]).map(([n,p])=>[n,c[n],p]);if(!items.length)return'Your cart is empty';
+  const no=db.next[o]++,token=OUT[o].p+'-'+no;db.orders.push({id:o+no,outlet:o,token,usn,items,amt:items.reduce((t,[,k,p])=>t+k*p,0),method,pay:method=='UPI'?'Paid':'Pending',status:'Placed',time:Date.now()});return'Token '+token+' confirmed'}),
+ cancelOrder:(id,usn)=>Repo.run(()=>{const o=db.orders.find(x=>x.id==id&&x.usn==usn);if(!o||!live(o))return'This order can no longer be cancelled';if(Date.now()-o.time>CANCEL)return'The 1-minute window has closed. Ask the counter.';o.status='Cancelled';o.pay=o.pay=='Paid'?'Refunded':'Void';return o.token+' cancelled'}),
+ advanceOrder:id=>Repo.run(()=>{const o=db.orders.find(x=>x.id==id);if(!o||!live(o))return'Order is no longer active';o.status=o.status=='Placed'?'Preparing':'Served';if(o.status=='Served'){o.pay='Paid';o.servedAt=Date.now()}return o.token+' marked '+o.status.toLowerCase()}),
+ bookSeat:(seat,usn)=>Repo.run(()=>{if(seat[0]=='D')return'Assigned desks are allotted by library staff';if(db.bookings.some(b=>b.usn==usn&&active(b.seat)==b))return'You already have a seat';if(color(seat)!='g')return seat+' is not available';db.bookings.push({seat,usn,status:'Booked',at:Date.now()});return seat+' held for 15 minutes'}),
+ checkIn:seat=>Repo.run(()=>{const b=active(seat);if(b?.status!='Booked')return'No booking is waiting for check-in';b.status='Checked In';b.inAt=Date.now();return'Checked in to '+seat}),
+ releaseSeat:(seat,usn)=>Repo.run(()=>{const b=active(seat);if(!b||(usn&&b.usn!=usn))return'That seat has no booking';b.status='Released';return seat+' released'}),
+ toggleBlock:s=>Repo.run(()=>{if(active(s))return'Release the seat first';const on=db.blocked.includes(s);db.blocked=on?db.blocked.filter(x=>x!=s):[...db.blocked,s];return s+(on?' is open again':' blocked for maintenance')}),
+ assignSeat:(seat,usn)=>Repo.run(()=>{if(!db.users.some(u=>u.usn==usn))return'No registered student has that USN';if(color(seat)!='g'||db.bookings.some(b=>b.usn==usn&&active(b.seat)==b))return'Seat or student already has a booking';db.bookings.push({seat,usn,status:'Checked In',at:Date.now(),inAt:Date.now()});return seat+' assigned and checked in'}),
+ updateProfile:(usn,{name,phone,current,pw})=>Repo.run(()=>{const u=db.users.find(x=>x.usn==usn);if(!u)return'Account not found';
+  if(!name)return'Enter your display name';if(!/^\d{10}$/.test(phone))return'Enter a 10-digit phone number';
+  if(pw){if(current!=u.pw)return'Current password is incorrect';if(pw.length<6)return'New password needs at least 6 characters';u.pw=pw}
+  u.name=name;u.phone=phone})
+};
+try{me=JSON.parse(sessionStorage.getItem('byw-me'))}catch{}
+const setMe=v=>{me=v;try{sessionStorage.setItem('byw-me',JSON.stringify(v))}catch{}};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',4500)}
+
+const user=usn=>db.users.find(u=>u.usn==usn)||{name:'Unknown',phone:'–'};
+const live=o=>o.status=='Placed'||o.status=='Preparing';
+const queue=o=>db.orders.filter(x=>x.outlet==o&&live(x));
+const wait=o=>queue(o).length*OUT[o].w;
+const active=seat=>db.bookings.find(b=>b.seat==seat&&(b.status=='Booked'||b.status=='Checked In'));
+const mySeat=()=>db.bookings.find(b=>b.usn==me.usn&&(b.status=='Booked'||b.status=='Checked In'));
+const ids=z=>Array.from({length:ZONES[z][1]},(_,i)=>z+'-'+String(i+1).padStart(2,'0'));
+const color=id=>db.blocked.includes(id)?'r':!active(id)?'g':active(id).status=='Booked'?'a':'r';
+function expire(){let c=false;db.bookings.forEach(b=>{if(b.status=='Booked'&&Date.now()-b.at>GRACE){b.status='Expired';c=true}});if(c)save();return c}
+
+const TAGS={S:'Quiet Study',G:'Group Discussions',D:'Staff-Managed'};
+const openIn=z=>ids(z).filter(i=>color(i)=='g').length;
+const allOpen=()=>Object.keys(ZONES).reduce((t,z)=>t+openIn(z),0);
+const zoneCards=(admin)=>{const total=Object.keys(ZONES).flatMap(ids).length,open=allOpen(),used=1-open/total,b=!admin&&mySeat();
+ const next=['S','G'].flatMap(ids).find(i=>color(i)=='g');
+ const action=admin?btn('Seat controls','goto','controls','pri'):b?btn('View my seat','goto','mine','pri'):next?btn('Book '+next,'book',next,'pri'):'';
+ return`<div class="card strip"><div><div class="big">${open}</div><div class="mut">of ${total} seats available</div></div><div class="sp"><b>${!open?'Full':used>=.75?'Peak: filling fast':used>=.4?'Moderately busy':'Plenty of space'}</b><div class="mut">${Math.round(used*100)}% unavailable right now</div></div><div class="row">${action}</div></div>
+ <div class="grid">${Object.keys(ZONES).map(z=>{const n=ZONES[z][1],o=openIn(z),pc=Math.round((n-o)/n*100);return`<div class="card"><span class="tag">${TAGS[z]}</span><h2>${ZONES[z][0]}</h2><b>${pc}% occupied</b><div class="meter"><i style="width:${pc}%"></i></div><div class="row"><span class="sp mut">${o} of ${n} open</span>${btn('View map','goto','zone-'+z)}</div></div>`}).join('')}</div>`};
+
+function login(){
+ const s=auth.role=='Student',reg=s&&auth.mode=='Register';
+ const sel=(vals,key)=>`<div class="seg">${vals.map(v=>btn(v,key,v,auth[key]==v?'on':'')).join('')}</div>`;
+ const field=(id,label,attrs)=>`<label for="${id}">${label}</label><input id="${id}" ${attrs}>`;
+ return`<main class="hero"><section><h1>Know the wait before you walk.</h1><p class="lead">Order a canteen token or hold a library seat from wherever you are. No QR scan needed.</p>
+ <div class="now">${Object.keys(OUT).map(o=>`<div><span>${o}</span><b>~${wait(o)} min wait</b></div>`).join('')}<div><span>Library</span><b>${allOpen()} seats open</b></div></div></section>
+ <section class="card">${sel(['Student','Admin'],'role')}${sel(s?['Login','Register']:['Canteen Admin','Library Admin'],s?'mode':'kind')}
+ ${reg?field('name','Full name','autocomplete="name"'):''}
+ ${s?field('usn','USN / College ID','autocomplete="username" style="text-transform:uppercase"'):''}
+ ${reg?field('phone','Phone number','inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10 digits"'):''}
+ ${!s&&auth.kind=='Canteen Admin'?`<label for="outlet">Canteen outlet</label><select id="outlet">${Object.keys(OUT).map(o=>`<option>${o}</option>`).join('')}</select>`:''}
+ ${field('pw',s?'Password':'Admin passcode',`type="password" autocomplete="${reg?'new-password':'current-password'}" ${reg?'placeholder="At least 6 characters"':''}`)}
+ ${btn(reg?'Create account':'Log in','submit','','pri wide')}</section></main>`;
+}
+function canteen(){
+ const mine=db.orders.filter(o=>o.usn==me.usn&&o.outlet==outlet).pop(),has=mine&&live(mine),c=cart[outlet]||{};
+ const total=OUT[outlet].menu.reduce((s,[n,p])=>s+(c[n]||0)*p,0);
+ const serving=db.orders.find(o=>o.outlet==outlet&&o.status=='Preparing')||db.orders.filter(o=>o.outlet==outlet&&o.status=='Served').pop();
+ let h=`<div class="seg">${Object.keys(OUT).map(o=>btn(`${o}<br><small>~${wait(o)} min</small>`,'outlet',o,o==outlet?'on':'')).join('')}</div>`;
+ if(mine&&mine.status!='Cancelled'){
+  const ahead=queue(outlet).findIndex(o=>o.id==mine.id);
+  h+=`<div class="card ticket"><div class="mut">Your ${outlet} token</div><div class="big">${mine.token}</div>${pill(mine.status=='Served'?'Ready / Served':mine.status,mine.status=='Served'?'g':'a')}<p>${has?`Estimated wait ${(ahead+1)*OUT[outlet].w} min. `:''}Now serving ${serving?serving.token:'none yet'}.</p><p class="mut">${mine.method}, ₹${mine.amt}, ${mine.pay}</p>${has?(Date.now()-mine.time<CANCEL?`<p id="cwin" class="mut" data-until="${mine.time+CANCEL}"></p>${btn('Cancel token','cancel',mine.id,'r')}`:'<p class="mut">The cancel window has closed. Ask at the counter.</p>'):''}</div>`;
+ }
+ h+=`<div class="card"><h2>${outlet} menu</h2>${OUT[outlet].menu.map(([n,p],i)=>`<div class="row item"><span class="sp">${n}<br><span class="mut">₹${p}</span></span>${btn('−','qty',i+':-1','',!c[n])}<b>${c[n]||0}</b>${btn('+','qty',i+':1')}</div>`).join('')}
+ <hr style="border:0;border-top:1px solid var(--line);margin:10px 0"><div class="row">Pay by ${['UPI','Cash'].map(m=>btn(m,'pay',m,pay==m?'on':'')).join('')}<span class="sp"></span>${btn(`${pay=='UPI'?'Pay':'Order'} ₹${total}`,'order','','pri',!total||has)}</div>${has?'<p class="mut">You already have an active token here.</p>':''}</div>`;
+ return h;
+}
+
+/* ===== SEAT MAP ===== */
+const LAYOUT={S:['Windows (north)','Row'],G:['Whiteboard wall','Table'],D:['Staff counter side','Bay']};
+function seatMap(z,admin){
+ const mine=!admin&&mySeat()?.seat,list=ids(z);let cells='';
+ for(let t=0;t*4<list.length;t++){
+  if(t%2)cells+='<span class="aisle" aria-hidden="true"></span>';
+  cells+=`<div class="tbl"><small>${LAYOUT[z][1]} ${t+1}</small>${list.slice(t*4,t*4+4).map(id=>{const c=color(id),state=c=='g'?'available':c=='a'?'held':'occupied';
+   return`<button class="${c}${z=='D'?' staff':''}${mine==id?' mine':''}" data-act="${admin?'pick':'book'}" data-arg="${id}" aria-label="Seat ${id}, ${state}" ${!admin&&(z=='D'||mine||c!='g')?'disabled':''}>${id}</button>`}).join('')}</div>`}
+ return`<div class="card" id="zone-${z}"><div class="row"><h2 class="sp">${ZONES[z][0]}</h2><span class="tag">${TAGS[z]}</span></div>${z=='D'?'<p class="mut">Ask at the library desk for a desk.</p>':''}<div class="room"><div class="mut">${LAYOUT[z][0]}</div><div class="tables">${cells}</div><div class="door mut">Entry / Exit, aisle in the middle</div></div></div>`;
+}
+const legend='<p class="mut"><span class="g">■ Available</span> &nbsp;<span class="a">■ Held / Booked</span> &nbsp;<span class="r">■ Occupied or blocked</span> &nbsp;┆ Dashed: staff managed</p>';
+function library(){
+ const b=mySeat(),t=intent?.seat;let h='';
+ if(t){const can=b?.seat==t&&b.status=='Booked'?btn('Check in to '+t,'checkin','','pri'):!b&&t[0]!='D'&&color(t)=='g'?btn('Book '+t,'book',t,'pri'):'';
+  h+=`<div class="card ticket"><h2>You scanned seat ${t}</h2>${can||'<p>This seat cannot be booked or checked in from your account right now.</p>'} ${btn('Dismiss','dismiss')}</div>`}
+ h+=zoneCards();
+ if(b)h+=`<div class="card ticket" id="mine"><div class="mut">Your seat</div><div class="big">${b.seat}</div>${pill(b.status)}${b.status=='Booked'?'<p>Check in within <b id="timer"></b> by scanning the QR at your seat, or ask library staff.</p>':''}<p>${btn('Release seat','release',b.seat)}</p></div>`;
+ return h+legend+Object.keys(ZONES).map(z=>seatMap(z)).join('');
+}
+
+const table=(head,rows,empty='Nothing here yet.')=>`<div class="card scroll"><table><tr>${head.split(',').map(x=>`<th>${x}</th>`).join('')}</tr>${rows.join('')||`<tr><td colspan="9">${empty}</td></tr>`}</table></div>`;
+const tr=(cells,key='')=>`<tr data-key="${esc(key)}">${cells.map(c=>`<td>${c}</td>`).join('')}</tr>`;
+
+function canteenAdmin(){
+ const all=db.orders.filter(o=>o.outlet==me.outlet),ongoing=queue(me.outlet),sum=p=>all.filter(o=>o.pay==p).reduce((t,o)=>t+o.amt,0);
+ const today=all.filter(o=>o.status=='Served'&&new Date(o.servedAt||o.time).toDateString()==new Date().toDateString()).length;
+ let h=`<div class="grid">${[['Pending orders',ongoing.length],['Served today',today],['Total revenue','₹'+sum('Paid')],['Est. wait',wait(me.outlet)+' min']].map(([a,b])=>`<div class="card"><span class="mut">${a}</span><h1>${b}</h1></div>`).join('')}</div><nav>${[['Queue',`Ongoing orders (${ongoing.length})`],['Payments','Payment history']].map(([k,l])=>btn(l,'atab',k,atab==k?'on':'')).join('')}</nav>`;
+ if(atab=='Queue')h+=table('Token,Action,Items,Status,Student,USN,Phone',ongoing.map(o=>tr([`<b>${o.token}</b>`,btn(o.status=='Placed'?'Mark preparing':'Mark served','advance',o.id,'pri'),o.items.map(([n,c])=>c+' × '+n).join(', '),pill(o.status),esc(user(o.usn).name),esc(o.usn),user(o.usn).phone])),'All caught up. New orders will appear here.');
+ else h+=`<p>Collected: <b class="g">₹${sum('Paid')}</b> &nbsp; Pending: <b class="a">₹${sum('Pending')}</b></p><input id="search" aria-label="Search payments" placeholder="Search by token or USN" value="${esc(q)}">`+table('Token,Student,USN,Amount,Method,Status,Time',all.map(o=>tr([o.token,esc(user(o.usn).name),esc(o.usn),'₹'+o.amt,o.method,pill(o.pay),time(o.time)],o.token+' '+o.usn)).reverse(),'No payments yet.')+'<p class="mut" id="nomatch" hidden>No payments match that search.</p>';
+ return h;
+}
+
+function libraryAdmin(){
+ const rows=db.bookings.slice().reverse().map(b=>{const u=user(b.usn),on=b==active(b.seat);return tr([b.seat,ZONES[b.seat[0]][0],esc(u.name),esc(b.usn),u.phone,pill(b.status),time(b.inAt),on?(b.status=='Booked'?btn('Manual check-in','manual',b.seat,'pri'):'')+' '+btn('Release seat','release',b.seat):''])});
+ return`${zoneCards(true)}${legend}<div class="grid">${Object.keys(ZONES).map(z=>seatMap(z,true)).join('')}</div>${table('Seat,Zone,Student,USN,Phone,Status,Checked in,Actions',rows,'No bookings yet. Assign a seat below.')}
+ <div class="card" id="controls"><h2>Seat controls</h2><select id="seat" aria-label="Seat">${Object.keys(ZONES).flatMap(ids).map(i=>`<option value="${i}">${i} (${db.blocked.includes(i)?'blocked':active(i)?active(i).status:'open'})</option>`).join('')}</select><input id="assign" placeholder="Student USN (to assign the seat)"><div class="row">${btn('Assign & check in','assign','','pri')}${btn('Manual check-in','manual')}${btn('Release seat','release')}${btn('Toggle reserved / maintenance','block')}</div></div>`;
+}
+
+function render(){
+ const keep={},el=document.activeElement,focus=el?.id,fb=el?.closest('#app [data-act]')?.dataset;
+ const again=fb&&`#app [data-act="${fb.act}"][data-arg="${fb.arg||''}"]`;document.querySelectorAll('#app input,#app select').forEach(e=>keep[e.id]=e.value);
+ document.documentElement.dataset.view=!me?(auth.role=='Admin'?(auth.kind=='Canteen Admin'?'canteen':'library'):'auth'):me.role=='student'?tab.toLowerCase():me.role;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone;
+ let h=`<header><span class="logo" aria-hidden="true"></span><b>Before You Walk</b>${me&&me.role!='student'?`<span class="badge">${me.role=='canteen'?'Canteen Admin: '+esc(me.outlet):'Library Admin'}</span>`:''}<span class="sp"></span>${installEvt?btn('Install app','install','','pri'):''}${me?`<button class="icon" data-act="menu" aria-label="Open menu" aria-haspopup="dialog">☰</button>`:''}</header>${ios?'<p class="mut">To install: Share → Add to Home Screen.</p>':''}`;
+ if(!me)h+=(intent?'<p class="badge">Log in as a student to continue from your QR scan.</p>':'')+login();
+ else if(me.role=='student')h+=`<nav class="student" aria-label="Section">${['Canteen','Library'].map(t=>btn(t,'tab',t,tab==t?'on':'')).join('')}</nav>${tab=='Canteen'?canteen():library()}`;
+ else h+=me.role=='canteen'?canteenAdmin():libraryAdmin();
+ $('#app').innerHTML=h;
+ for(const id in keep){const e=document.getElementById(id);if(e&&id!='search')e.value=keep[id]}
+ if(focus)document.getElementById(focus)?.focus();else if(again)$(again)?.focus({preventScroll:true});
+ filter();tick();$('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--brand').trim();
+}
+function filter(){document.querySelectorAll('tr[data-key]').forEach(r=>{if(r.dataset.key)r.hidden=!r.dataset.key.includes(q.trim().toUpperCase())});const n=$('#nomatch'),r=[...document.querySelectorAll('tr[data-key]')];if(n)n.hidden=!r.length||r.some(x=>!x.hidden)}
+function tick(){
+ const fmt=ms=>{const n=Math.max(0,Math.ceil(ms/1000));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
+ const t=$('#timer'),b=me?.role=='student'&&mySeat();if(t&&b)t.textContent=fmt(b.at+GRACE-Date.now());
+ const c=$('#cwin');if(c){const left=c.dataset.until-Date.now();if(left<=0)render();else c.textContent='Cancel available for '+fmt(left)}
+}
+
+/* ===== MENU DRAWER ===== */
+const isDark=()=>document.documentElement.dataset.theme=='dark';
+function menu(){
+ let d=$('#menu');if(!d){d=document.body.appendChild(document.createElement('dialog'));d.id='menu';d.setAttribute('aria-label','Menu');d.onclick=e=>{if(e.target==d&&e.clientX<d.getBoundingClientRect().left)d.close()}}
+ const s=me.role=='student',u=s&&user(me.usn);
+ const input=(id,label,attrs)=>`<label for="${id}">${label}</label><input id="${id}" ${attrs}>`;
+ d.innerHTML=`<div class="row"><div class="sp"><h2>${s?esc(u.name):me.role=='canteen'?esc(me.outlet)+' canteen':'Library desk'}</h2><div class="mut">${s?esc(me.usn):me.role=='canteen'?'Canteen Admin':'Library Admin'}</div></div><button class="icon" data-act="closeMenu" aria-label="Close menu">×</button></div>
+ ${s?`<details class="card"><summary><b>Edit profile</b></summary><form id="profile" novalidate>${input('pf-name','Display name',`value="${esc(u.name)}" autocomplete="name"`)}${input('pf-phone','Phone number',`value="${esc(u.phone)}" inputmode="numeric" maxlength="10"`)}${input('pf-current','Current password','type="password" autocomplete="current-password"')}${input('pf-new','New password (leave blank to keep)','type="password" autocomplete="new-password"')}<p id="pf-msg" role="alert"></p><button class="pri wide">Save changes</button></form></details>`:''}
+ <p>${btn(isDark()?'Use light theme':'Use dark theme','theme','','wide')}${btn('QR posters','posters','','wide')}${btn('Log out','logout','','wide r')}</p>`;
+ d.showModal();
+}
+const closeMenu=()=>$('#menu')?.close();
+document.addEventListener('submit',async e=>{if(e.target.id!='profile')return;e.preventDefault();const raw=id=>document.getElementById(id).value;
+ const err=await Repo.updateProfile(me.usn,{name:val('pf-name'),phone:val('pf-phone'),current:raw('pf-current'),pw:raw('pf-new')});
+ const m=$('#pf-msg');m.className=err?'r':'g';m.textContent=err||'Profile saved';if(!err){$('#pf-current').value=$('#pf-new').value='';render()}});
+
+/* ===== QR DEEP LINKS ===== */
+const base=location.href.split(/[?#]/)[0];
+const link=v=>base+'?'+v;
+function readIntent(){const p=new URLSearchParams(location.search),view=p.get('view'),o=p.get('outlet'),z=p.get('zone'),seat=p.get('seat');
+ if(view=='canteen'&&Object.hasOwn(OUT,o))intent={view,outlet:o};
+ if(view=='library')intent={view,zone:Object.hasOwn(ZONES,z)?z:null,seat:Object.keys(ZONES).flatMap(ids).includes(seat)?seat:null};
+ if(intent)history.replaceState(null,'',base)}
+function applyIntent(){if(!intent||me?.role!='student')return;const i=intent;tab=i.view=='canteen'?'Canteen':'Library';if(i.outlet)outlet=i.outlet;if(!i.seat)intent=null;if(i.zone&&!i.seat)setTimeout(()=>$('#zone-'+i.zone)?.scrollIntoView(),50)}
+function posters(){
+ const opts=[...Object.keys(OUT).map(o=>[o+' canteen',`view=canteen&outlet=${o}`]),...Object.keys(ZONES).map(z=>[ZONES[z][0],`view=library&zone=${z}`]),...Object.keys(ZONES).flatMap(ids).map(i=>['Seat '+i,`view=library&zone=${i[0]}&seat=${i}`])];
+ closeMenu();let d=$('#qr');if(!d){d=document.body.appendChild(document.createElement('dialog'));d.id='qr';d.innerHTML=`<h2>Before You Walk</h2><select id="poster" aria-label="Poster">${opts.map(([n,v])=>`<option value="${v}">${n}</option>`).join('')}</select><p id="pname"></p><div class="qr" id="pqr"></div><p><a id="plink"></a></p><div class="row" style="justify-content:center">${btn('Download PNG','download')}${btn('Print','print')}${btn('Close','close')}</div>`;d.querySelector('select').onchange=drawPoster}
+ drawPoster();d.showModal();
+}
+function drawPoster(){const sel=$('#poster'),url=link(sel.value),box=$('#pqr');box.innerHTML='';$('#pname').textContent='Scan for '+sel.selectedOptions[0].text;
+ const a=$('#plink');a.href=a.textContent=url;window.QRCode?new QRCode(box,{text:url,width:200,height:200}):box.textContent='QR needs internet on first load'}
+
+const val=id=>(document.getElementById(id)?.value||'').trim();
+
+async function submit(){
+ const pw=val('pw'),usn=val('usn').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(auth.role=='Admin'){if(pw!=PASS)return'Wrong passcode';return setMe(auth.kind=='Canteen Admin'?{role:'canteen',outlet:val('outlet')}:{role:'library'})}
+ let err;
+ if(auth.mode=='Register'){
+  const name=val('name'),phone=val('phone');
+  if(!name||usn.length<5)return'Enter your name and a valid USN';
+  if(!/^\d{10}$/.test(phone))return'Enter a 10-digit phone number';
+  if(pw.length<6)return'Password needs at least 6 characters';
+  err=await Repo.register({name,usn,phone,pw});
+ }else err=await Repo.login(usn,pw);
+ if(err)return err;
+ cart={};tab='Canteen';setMe({role:'student',usn});applyIntent();
+}
+
+const acts={
+ role:v=>{auth={role:v,mode:'Login',kind:'Canteen Admin'}},mode:v=>{auth.mode=v},kind:v=>{auth.kind=v},submit,
+ theme:()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('byw-theme',t)}catch{}const b=$('#menu [data-act=theme]');if(b)b.textContent=isDark()?'Use light theme':'Use dark theme'},
+ logout:()=>{closeMenu();setMe(null);cart={};q='';intent=null},tab:v=>{tab=v},outlet:v=>{outlet=v},atab:v=>{atab=v},pay:v=>{pay=v},dismiss:()=>{intent=null},
+ qty:v=>{const[i,d]=v.split(':'),n=OUT[outlet].menu[i][0],c=cart[outlet]??={};c[n]=Math.max(0,Math.min(10,(c[n]||0)+ +d))},
+ order:async()=>{const m=await Repo.placeOrder(me.usn,outlet,cart[outlet]||{},pay);if(m.startsWith('Token'))cart[outlet]={};return m},
+ cancel:id=>confirm('Cancel this token?')?Repo.cancelOrder(id,me.usn):null,
+ advance:id=>Repo.advanceOrder(id),
+ book:s=>{intent=null;return Repo.bookSeat(s,me.usn)},
+ checkin:()=>{intent=null;return Repo.checkIn(mySeat()?.seat)},
+ pick:s=>{$('#seat').value=s;return s+' selected in Seat controls'},
+ manual:s=>Repo.checkIn(s||val('seat')),
+ release:s=>Repo.releaseSeat(s||val('seat'),me.role=='student'?me.usn:null),
+ block:()=>Repo.toggleBlock(val('seat')),
+ assign:()=>Repo.assignSeat(val('seat'),val('assign').toUpperCase()),
+ install:async()=>{await installEvt.prompt();installEvt=null},
+ posters,close:()=>$('#qr').close(),menu,closeMenu,goto:id=>$('#'+id)?.scrollIntoView(),print:()=>print(),
+ download:()=>{const c=$('#pqr canvas');if(!c)return'QR is not ready';const o=document.createElement('canvas');o.width=o.height=c.width+40;const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.drawImage(c,20,20);Object.assign(document.createElement('a'),{href:o.toDataURL(),download:'byw-qr.png'}).click()}
+};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const msg=await acts[b.dataset.act](b.dataset.arg);if(!['close','print','download','posters','pick','menu','closeMenu','goto'].includes(b.dataset.act))render();if(msg)toast(msg)});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&!me&&e.target.tagName=='INPUT')$('[data-act=submit]').click()});
+document.addEventListener('input',e=>{if(e.target.id=='search'){q=e.target.value;filter()}});
+Store.subscribe(()=>{load();if(me?.role=='student'&&!db.users.some(u=>u.usn==me.usn)){closeMenu();setMe(null)}render()});
+setInterval(()=>{if(expire())render();else tick()},1000);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;render()});
+
+/* ===== PWA AND BOOT ===== */
+if(location.protocol.startsWith('http'))navigator.serviceWorker?.register('sw.js').catch(()=>{});
+let theme;try{theme=localStorage.getItem('byw-theme')}catch{}
+document.documentElement.dataset.theme=theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+load();expire();
+if(me?.role=='student'&&!db.users.some(u=>u.usn==me.usn))me=null;
+readIntent();if(intent&&me&&me.role!='student')me=null;applyIntent();render();
+</script>
+</body>
+</html>
